@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="description" content="Personal portfolio of a data scientist focused on turning complex data into clear decisions.">
+  <title>Alex Morgan — Data Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0f14;--panel:#111821;--panel2:#151f2a;--text:#edf2f7;--muted:#9aa8b7;--line:#263342;--accent:#75e0c1;--accent2:#a6f1db;--max:1120px}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none} a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(38,51,66,.8)}
+    nav{max-width:var(--max);height:76px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:"DM Mono",monospace;font-size:15px;letter-spacing:-.04em;font-weight:500}.brand span{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:10px;list-style:none;margin:0;padding:0}
+    .nav-links>li{position:relative}.nav-link,.projects-toggle{display:flex;align-items:center;gap:8px;padding:10px 14px;color:var(--muted);font-size:13px;font-weight:700;border:0;background:none;cursor:pointer;font-family:inherit;border-radius:8px;transition:.2s}
+    .nav-link:hover,.projects-toggle:hover,.nav-link.active{color:var(--text);background:#17212b}
+    .chevron{font-size:10px;transition:transform .2s}.has-dropdown:hover .chevron,.has-dropdown:focus-within .chevron,.has-dropdown.open .chevron{transform:rotate(180deg)}
+    .dropdown{position:absolute;top:calc(100% + 10px);left:0;width:240px;padding:8px;background:#121a23;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 48px #0008;opacity:0;visibility:hidden;transform:translateY(8px);transition:.18s}
+    .has-dropdown:hover .dropdown,.has-dropdown:focus-within .dropdown,.has-dropdown.open .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+    .dropdown a{display:block;padding:11px 12px;border-radius:8px;font-size:12px;color:var(--muted)}.dropdown a:hover{background:#1b2935;color:var(--accent)}
+    .dropdown small{display:block;color:#708092;font:10px "DM Mono",monospace;margin-top:2px}
+    .menu-btn{display:none;background:none;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:18px}
+    main{max-width:var(--max);margin:auto;padding:0 28px}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:70px;padding:100px 0 110px}
+    .eyebrow{font:11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--accent)}
+    h1{font-size:clamp(44px,6.4vw,76px);line-height:1.08;letter-spacing:-.065em;margin:24px 0 22px;font-weight:800;max-width:720px}
+    h1 .accent{color:var(--accent)}.intro{max-width:620px;color:var(--muted);font-size:16px;line-height:1.9}
+    .typed-line{font:13px "DM Mono",monospace;color:#c4d0dc;margin-top:28px;min-height:24px}.cursor{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(2,start) infinite}
+    @keyframes blink{to{visibility:hidden}}
+    .actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}.btn{padding:12px 18px;border-radius:8px;font-size:12px;font-weight:800;transition:.2s}.btn-primary{background:var(--accent);color:#07120f}.btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}.btn-ghost{border:1px solid var(--line);color:var(--text)}.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .visual{position:relative;min-height:360px;display:grid;place-items:center}.orb{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;border:1px solid #314454;position:relative;background:radial-gradient(circle at 50% 50%,#17332f 0,#10201f 34%,#101821 65%,transparent 66%);box-shadow:0 0 90px #75e0c11a,inset 0 0 55px #75e0c10b}
+    .orb:before,.orb:after{content:"";position:absolute;inset:12%;border:1px solid #75e0c14a;border-radius:50%;transform:rotate(-28deg) scaleY(.38)}.orb:after{transform:rotate(58deg) scaleY(.38);border-color:#75e0c12e}
+    .orb-core{position:absolute;inset:40%;border-radius:50%;background:var(--accent);box-shadow:0 0 45px #75e0c1a8}
+    .orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);top:20%;right:21%;box-shadow:0 0 18px var(--accent)}
+    .stat-card{position:absolute;background:#121b24eF;border:1px solid var(--line);padding:14px 17px;border-radius:10px;box-shadow:0 15px 40px #0005}.stat-card strong{font:18px "DM Mono",monospace;color:var(--accent);display:block}.stat-card span{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.card-one{top:12%;left:0}.card-two{bottom:12%;right:-2%}
+    section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}.section-kicker{font:11px "DM Mono",monospace;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.05em;margin:8px 0 0}.section-note{color:var(--muted);font-size:13px;max-width:360px}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;min-height:230px;display:flex;flex-direction:column;transition:.2s}.project:hover{transform:translateY(-4px);border-color:#527d76;background:var(--panel2)}.project-top{display:flex;justify-content:space-between;color:var(--accent);font:11px "DM Mono",monospace}.project h3{font-size:18px;letter-spacing:-.03em;margin:26px 0 8px}.project p{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 22px}.tags{margin-top:auto;display:flex;gap:7px;flex-wrap:wrap}.tags span{font:10px "DM Mono",monospace;color:#aab8c6;border:1px solid #2b3b49;padding:5px 8px;border-radius:5px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.about-copy{color:var(--muted);font-size:14px;line-height:1.95;max-width:580px}.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px}.skill{padding:14px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font:11px "DM Mono",monospace;color:#c8d3dd}.skill:before{content:"↗";color:var(--accent);margin-right:10px}
+    footer{border-top:1px solid var(--line);padding:34px 28px 40px}.footer-inner{max-width:var(--max);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-title{font-size:14px;font-weight:800}.footer-sub{color:var(--muted);font-size:11px;margin-top:4px}.socials{display:flex;gap:10px}.socials a{font:11px "DM Mono",monospace;color:var(--muted);border:1px solid var(--line);padding:10px 13px;border-radius:7px}.socials a:hover{color:var(--accent);border-color:var(--accent)}
+    @media(max-width:760px){nav{height:68px;padding:0 20px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#0e141b;border-bottom:1px solid var(--line);padding:12px 20px 18px;align-items:stretch;flex-direction:column;gap:3px}.nav-links.mobile-open{display:flex}.nav-link,.projects-toggle{width:100%;justify-content:space-between;padding:12px}.dropdown{position:static;width:100%;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;margin:3px 0 7px}.has-dropdown.open .dropdown{display:block}.has-dropdown:hover .dropdown{display:none}.has-dropdown.open:hover .dropdown{display:block}.hero{grid-template-columns:1fr;gap:30px;padding:76px 0 80px;min-height:auto}.visual{min-height:280px;grid-row:1}.orb{width:245px}.card-one{left:8%}.card-two{right:5%}.projects-grid{grid-template-columns:1fr}.project{min-height:190px}.about-grid{grid-template-columns:1fr;gap:28px}.section-head{align-items:start;flex-direction:column}main{padding:0 20px}.footer-inner{align-items:flex-start;flex-direction:column}footer{padding-left:20px;padding-right:20px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home">AM<span>.</span></a>
+      <button class="menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li class="has-dropdown">
+          <button class="projects-toggle" aria-expanded="false" aria-haspopup="true">Projects <span class="chevron">▼</span></button>
+          <div class="dropdown" aria-label="Project pages">
+            <a href="projects/customer-churn.html">Customer Churn Prediction<small>Machine learning · Classification</small></a>
+            <a href="projects/sales-forecasting.html">Retail Sales Forecasting<small>Time series · Forecasting</small></a>
+            <a href="projects/urban-mobility.html">Urban Mobility Insights<small>Data analysis · Visualization</small></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main>
+    <section class="hero" id="home" style="border:0">
+      <div>
+        <div class="eyebrow">Data scientist · Analyst · Problem solver</div>
+        <h1>Making data<br>make <span class="accent">sense.</span></h1>
+        <p class="intro">I’m Alex Morgan, a data scientist who turns complex datasets into clear insights and practical tools. I combine statistical thinking, thoughtful engineering, and visual storytelling to help people make better decisions.</p>
+        <div class="typed-line"><span id="typed"></span><span class="cursor" aria-hidden="true"></span></div>
+        <div class="actions"><a class="btn btn-primary" href="mailto:hello@example.com">Get in touch ↗</a><a class="btn btn-ghost" href="#projects">Explore my work</a></div>
+      </div>
+      <div class="visual" aria-hidden="true"><div class="orb"><div class="orb-core"></div><div class="orbit-dot"></div></div><div class="stat-card card-one"><strong>01 / 03</strong><span>Curiosity first</span></div><div class="stat-card card-two"><strong>↓ signal</strong><span>Less noise, more insight</span></div></div>
+    </section>
+    <section id="projects">
+      <div class="section-head"><div><div class="section-kicker">Selected work / 01</div><h2>Projects that solve problems.</h2></div><p class="section-note">A few examples of how I explore data, build models, and communicate what matters.</p></div>
+      <div class="projects-grid">
+        <a class="project" href="projects/customer-churn.html"><div class="project-top"><span>01 — PREDICTIVE MODELING</span><span>↗</span></div><h3>Customer Churn Prediction</h3><p>Identifying customers at risk of leaving and translating model outputs into actionable retention signals.</p><div class="tags"><span>Python</span><span>Classification</span><span>scikit-learn</span></div></a>
+        <a class="project" href="projects/sales-forecasting.html"><div class="project-top"><span>02 — TIME SERIES</span><span>↗</span></div><h3>Retail Sales Forecasting</h3><p>Exploring seasonality and demand patterns to create more useful forecasts for business planning.</p><div class="tags"><span>R</span><span>Forecasting</span><span>Visualization</span></div></a>
+        <a class="project" href="projects/urban-mobility.html"><div class="project-top"><span>03 — DATA STORYTELLING</span><span>↗</span></div><h3>Urban Mobility Insights</h3><p>Using open transportation data to uncover trends in movement, access, and city infrastructure.</p><div class="tags"><span>SQL</span><span>Geospatial</span><span>Tableau</span></div></a>
+      </div>
+    </section>
+    <section id="about">
+      <div class="section-head"><div><div class="section-kicker">A little about me / 02</div><h2>Curious by nature. Analytical by design.</h2></div></div>
+      <div class="about-grid"><p class="about-copy">I enjoy the full journey from an interesting question to a useful answer: understanding the problem, preparing the data, testing ideas, and explaining the result in a way that people can act on. I value clear communication, reproducible work, and staying curious about the world behind the numbers.<br><br>When I’m not working with data, you’ll find me learning something new, exploring ideas, or finding a good excuse to get outside.</p><div class="skills"><div class="skill">Python &amp; R</div><div class="skill">Statistical modeling</div><div class="skill">SQL &amp; data wrangling</div><div class="skill">Machine learning</div><div class="skill">Data visualization</div><div class="skill">Clear communication</div></div></div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><div><div class="footer-title">Let’s turn good questions into better answers.</div><div class="footer-sub">Open to thoughtful conversations and opportunities.</div></div><div class="socials"><a href="https://www.linkedin.com/in/your-profile/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/your-username" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:hello@example.com">Email ↗</a></div></div></footer>
+  <script>
+    const toggle = document.querySelector('.menu-btn');
+    const links = document.querySelector('.nav-links');
+    const projectItem = document.querySelector('.has-dropdown');
+    const projectButton = document.querySelector('.projects-toggle');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('mobile-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    projectButton.addEventListener('click', () => {
+      const open = projectItem.classList.toggle('open');
+      projectButton.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', e => {
+      if (!projectItem.contains(e.target)) {
+        projectItem.classList.remove('open');
+        projectButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        projectItem.classList.remove('open');
+        projectButton.setAttribute('aria-expanded', 'false');
+        links.classList.remove('mobile-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    const phrases = ['Turning questions into insights.', 'Finding patterns in complexity.', 'Building with data, thoughtfully.'];
+    const target = document.getElementById('typed');
+    let phrase = 0, char = 0, deleting = false;
+    function type() {
+      const current = phrases[phrase];
+      target.textContent = current.slice(0, char);
+      if (!deleting && char < current.length) { char++; setTimeout(type, 62); }
+      else if (!deleting) { deleting = true; setTimeout(type, 1450); }
+      else if (char > 0) { char--; setTimeout(type, 28); }
+      else { deleting = false; phrase = (phrase + 1) % phrases.length; setTimeout(type, 350); }
+    }
+    type();
+  </script>
+</body>
+</html>
